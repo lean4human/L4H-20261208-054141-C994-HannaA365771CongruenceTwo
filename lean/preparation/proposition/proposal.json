@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n)=\\frac{\\binom{2n+1}{n}}{2n+1}\\,\\binom{3n-1}{n}.",
+      "id": "a365771-term",
+      "lean_fragment": "(Nat.choose (2 * n + 1) n / (2 * n + 1)) * Nat.choose (3 * n - 1) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter satisfies $m\\in\\mathbb{N}$ and $m>0$, and every base-five digit of $m$ belongs to $\\{0,1\\}$.",
+      "id": "positive-a033042-values",
+      "lean_fragment": "∀ m : ℕ, 0 < m → hannaA033042Member m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(5m+1)\\equiv 2\\pmod{5}.",
+      "id": "shifted-residue",
+      "lean_fragment": "hannaA365771Term (5 * m + 1) % 5 = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-093f3d993f9bb814d688fdb19c7d9d3a3ec5d782",
+  "reading": {
+    "en": {
+      "contribution": "The proposition states this residue for every positive value of A033042 by using its equivalent base-five digit condition.",
+      "credit": "Paul D. Hanna proposed Conjecture (2) in OEIS A365771. Clark Kimberling is credited for A033042. TrureTuring issue #18657 credits the written proof to its Claude Code orchestrator and the fixed TrureTuring module supplies the Lean proof.",
+      "motivation": "Appending one to an expansion with digits zero and one gives an index where the Catalan-binomial sequence has a fixed residue modulo five.",
+      "statement": "Set $a(0)=1$. For each integer $n\\geq 1$, define\n\n$$\na(n)=\\frac{\\binom{2n+1}{n}}{2n+1}\\,\\binom{3n-1}{n}.\n$$\n\nThe quotient is the $n$th Catalan number. Prove that for every positive integer $m$ that is a sum of distinct powers of $5$ with nonnegative exponents,\n\n$$\na(5m+1)\\equiv 2\\pmod{5}.\n$$",
+      "title": "Hanna’s second congruence modulo five for OEIS A365771"
+    },
+    "zh": {
+      "contribution": "命题用等价的五进制数位条件刻画 A033042 的所有正值，并断言这些乘数所对应的余数为二。",
+      "credit": "Paul D. Hanna 在 OEIS A365771 提出猜想 (2)，A033042 条目署名 Clark Kimberling。TrureTuring 的第 18657 号议题将书面证明归功于其 Claude Code orchestrator，固定版本中的 TrureTuring 模块给出 Lean 证明。",
+      "motivation": "在仅含零和一的五进制展开末尾添上一，所得下标处的卡特兰数与二项式系数乘积具有固定的模五余数。",
+      "statement": "设 $a(0)=1$。对每个整数 $n\\geq 1$，定义\n\n$$\na(n)=\\frac{\\binom{2n+1}{n}}{2n+1}\\,\\binom{3n-1}{n}.\n$$\n\n式中的分式是第 $n$ 个卡特兰数。若正整数 $m$ 能写成 $5$ 的若干个不同非负整数次幂之和，证明\n\n$$\na(5m+1)\\equiv 2\\pmod{5}.\n$$",
+      "title": "OEIS A365771 中 Hanna 的第二条模 5 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-054141-C994-HannaA365771CongruenceTwo",
+  "review_scope": {
+    "boundary_cases": "The sequence starts with a(0)=1. The multiplier m=0 is excluded by the original A033042 index condition, and the smallest admissible multiplier is m=1.",
+    "correspondence": {
+      "conclusion": "For each such m the term at 5*m+1 has natural remainder 2 modulo 5.",
+      "correspondence": "Let m=A033042(n). Its binary-to-base-five formula gives a bijection from positive indices n onto positive natural values with digits zero or one. Substitution identifies the published congruence with the target.",
+      "definitions": "The sequence is the product of the Catalan quotient and binomial(3*n−1,n) at positive index, with a(0)=1. A033042 revision 92 gives the equivalent digit predicate for sums of distinct powers of five.",
+      "hypotheses": "The original positive A033042 index ranges over exactly the positive values with all digits zero or one.",
+      "reviewer": "site-review-Vt7orzFUORgNFxuYCf4hQ-WSz04Aj2X8ZlxwklGsxms",
+      "scope": "This registration covers all of A365771 Conjecture (2). The two other congruences have their own target records.",
+      "source_statement": "A365771 revision 23, NAME and COMMENTS, Conjecture (2). The history records the conjecture in revision 2 by Paul D. Hanna at 12:32:34 EDT on 10 October 2023."
+    },
+    "dependencies": "The target uses Mathlib natural binomial coefficients and digits. At 6a75e45ffa17e072af804ba14016546336421869, TrureTuring proves the congruence from a digit decomposition and Lucas-based residue classification.",
+    "domains": "The sequence indices, multipliers, digits and remainders are natural numbers.",
+    "nonvacuity": "A033042(1)=1 gives the admissible index 6, where Lean checks remainder 2.",
+    "preparer": "site-publication-093f3d993f9bb814d688fdb19c7d9d3a3ec5d782",
+    "reviewer": "site-review-Vt7orzFUORgNFxuYCf4hQ-WSz04Aj2X8ZlxwklGsxms",
+    "source_sha256": "a1501012d5fb916a2c95bf457c2f515a292f477a016fa8fb8247c2e50a3e3d70",
+    "target_digest": "bf4e3a1a2a821c1244ae307de3803e9bff57c325a17d5141c7daf6b42734584e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A365771 revision 23, NAME (%N) and COMMENTS (%C), Conjecture (2). First recorded in revision 2 on 10 October 2023.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed Conjecture (2). TrureTuring issue #18657 credits its written proof to the project's Claude Code orchestrator (Opus 5.5), with the issue posted by @ElonSG. The TrureTuring formal proof is D5.S1.Recurrence.Residue.HannaA365771Two.result at 6a75e45ffa17e072af804ba14016546336421869.",
+    "revision": "093f3d993f9bb814d688fdb19c7d9d3a3ec5d782",
+    "sha256": "a1501012d5fb916a2c95bf457c2f515a292f477a016fa8fb8247c2e50a3e3d70"
+  },
+  "source_digest": "a1501012d5fb916a2c95bf457c2f515a292f477a016fa8fb8247c2e50a3e3d70",
+  "sources": {
+    "README.md": {
+      "sha256": "a1501012d5fb916a2c95bf457c2f515a292f477a016fa8fb8247c2e50a3e3d70"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Nat.Digits.Defs\n\n/-- The A365771 term at index n, with natural subtraction giving a(0) = 1. -/\ndef hannaA365771Term (n : ℕ) : ℕ :=\n  (Nat.choose (2 * n + 1) n / (2 * n + 1)) * Nat.choose (3 * n - 1) n\n\n/-- The nonnegative integers whose base-five digits are all zero or one. -/\ndef hannaA033042Member (m : ℕ) : Prop :=\n  ∀ d ∈ Nat.digits 5 m, d ≤ 1\n\n/-- OEIS A365771, Conjecture (2). -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → hannaA033042Member m → hannaA365771Term (5 * m + 1) % 5 = 2\n",
+    "state": "preparing",
+    "target_digest": "bf4e3a1a2a821c1244ae307de3803e9bff57c325a17d5141c7daf6b42734584e"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The published data and offset give a(0)=1. Lean natural subtraction sets 3*0−1 to 0, and both factors evaluate to 1.",
+      "clause": "a365771-term",
+      "conclusion": "hannaA365771Term denotes the term a(n) of OEIS A365771.",
+      "definitions": "For n ≥ 1 the two binomial upper arguments and the divisor agree with the NAME field. The first quotient is Catalan(n), so natural division is exact.",
+      "dependencies": "Mathlib Nat.choose and natural division.",
+      "hypotheses": "At positive n both upper arguments are nonnegative and the divisor is positive.",
+      "nonvacuity": "The sequence is defined on all naturals, including the target’s smallest index 6.",
+      "quantifiers": "The sequence is defined at every natural index n.",
+      "scope_and_credit": "Paul D. Hanna, OEIS A365771 revision 23, NAME (%N), DATA (%S) and OFFSET (%O).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A033042(0)=0 and the formula sends every positive n to a positive m. Thus the target excludes 0 and includes 1.",
+      "clause": "positive-a033042-values",
+      "conclusion": "The Lean assumptions select exactly the original set of multipliers.",
+      "definitions": "A033042 lists the sums of distinct nonnegative powers of 5. Its formula replaces the place weights of the binary digits of n by powers of 5. By uniqueness of positional notation the resulting range is exactly the natural numbers with digits 0 or 1 in base 5.",
+      "dependencies": "Mathlib Nat.digits and the base-five interpretation of the A033042 NAME, first COMMENT and FORMULA.",
+      "hypotheses": "m is natural and positive, and each digit d in Nat.digits 5 m satisfies d≤1.",
+      "nonvacuity": "A033042(1)=1 satisfies the assumptions.",
+      "quantifiers": "A365771 uses every index n>0 of A033042. The target uses every value m in the range of those indices.",
+      "scope_and_credit": "Clark Kimberling is credited in A033042 revision 92. Paul D. Hanna invokes the sequence in A365771 Conjecture (2).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the smallest admissible m=1, the statement concerns a(6), with remainder 2.",
+      "clause": "shifted-residue",
+      "conclusion": "The Lean proposition asserts precisely the residue in Conjecture (2).",
+      "definitions": "The sequence index is 5*m+1. Natural remainder modulo 5 equals 2 exactly when the term is congruent to 2 modulo 5.",
+      "dependencies": "The target uses Mathlib. The independent adapter proves the full target using the pinned TrureTuring HannaA365771Two.result.",
+      "hypotheses": "The two implications in wishpool_target_prop encode positivity and membership.",
+      "nonvacuity": "At m=1 the two premises and the claimed residue were checked in Lean.",
+      "quantifiers": "The residue identity holds for every admissible m without an upper bound.",
+      "scope_and_credit": "Paul D. Hanna added Conjecture (2) in revision 2 on 10 October 2023. Conjecture (1) concerns a(5m) with residue 4. Conjecture (3) concerns residue 0 away from the two exceptions, allowing the exceptional multiplier 0.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b2dba55ed57f0c0b022adb610e0db92320f1c5aff0451b8d456bc517529faf4",
+  "repository": "lean4human/L4H-20261208-054141-C994-HannaA365771CongruenceTwo",
+  "reviewer_operation": "site-review-Vt7orzFUORgNFxuYCf4hQ-WSz04Aj2X8ZlxwklGsxms",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Checked the complete OEIS A365771 revision 23 and A033042 revision 92 entries and the revision 2 attribution. The frozen statement and Target.lean retain the exact binomial factors, Catalan divisor, positivity, digit set, shifted index and remainder. The A033042 formula proves that the change from index n to value m preserves the full quantifier. Conjectures (1) and (3) are separately recorded for their own scopes. The fixed TrureTuring theorem was recompiled with the frozen target and proves precisely this proposition.",
+  "source_digest": "a1501012d5fb916a2c95bf457c2f515a292f477a016fa8fb8247c2e50a3e3d70",
+  "target_id": "proposition"
+}
