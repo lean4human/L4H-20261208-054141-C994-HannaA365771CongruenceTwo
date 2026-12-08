@@ -24,6 +24,30 @@
           "value": "这条猜想由只含零和一的五进制展开确定一类下标。在这种展开的末尾添上一，所得下标对应的序列项有相同的模五余数。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts with a(0)=1. The multiplier m=0 is excluded by the original A033042 index condition, and the smallest admissible multiplier is m=1.",
+        "correspondence": {
+          "conclusion": "For each such m the term at 5*m+1 has natural remainder 2 modulo 5.",
+          "correspondence": "Let m=A033042(n). Its binary-to-base-five formula gives a bijection from positive indices n onto positive natural values with digits zero or one. Substitution identifies the published congruence with the target.",
+          "definitions": "The sequence is the product of the Catalan quotient and binomial(3*n−1,n) at positive index, with a(0)=1. A033042 revision 92 gives the equivalent digit predicate for sums of distinct powers of five.",
+          "hypotheses": "The original positive A033042 index ranges over exactly the positive values with all digits zero or one.",
+          "reviewer": "site-review-Vt7orzFUORgNFxuYCf4hQ-WSz04Aj2X8ZlxwklGsxms",
+          "scope": "This registration covers all of A365771 Conjecture (2). The two other congruences have their own target records.",
+          "source_statement": "A365771 revision 23, NAME and COMMENTS, Conjecture (2). The history records the conjecture in revision 2 by Paul D. Hanna at 12:32:34 EDT on 10 October 2023."
+        },
+        "dependencies": "The target uses Mathlib natural binomial coefficients and digits. At 6a75e45ffa17e072af804ba14016546336421869, TrureTuring proves the congruence from a digit decomposition and Lucas-based residue classification.",
+        "domains": "The sequence indices, multipliers, digits and remainders are natural numbers.",
+        "evidence": {
+          "audit_sha256": "3b31f0bc327cb240616978fdfe9d34d7825ec1d5e6d23ae9e5d3898a16a7858e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b2dba55ed57f0c0b022adb610e0db92320f1c5aff0451b8d456bc517529faf4"
+        },
+        "nonvacuity": "A033042(1)=1 gives the admissible index 6, where Lean checks remainder 2.",
+        "preparer": "site-publication-093f3d993f9bb814d688fdb19c7d9d3a3ec5d782",
+        "reviewer": "site-review-Vt7orzFUORgNFxuYCf4hQ-WSz04Aj2X8ZlxwklGsxms",
+        "source_sha256": "a1501012d5fb916a2c95bf457c2f515a292f477a016fa8fb8247c2e50a3e3d70",
+        "target_digest": "bf4e3a1a2a821c1244ae307de3803e9bff57c325a17d5141c7daf6b42734584e"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "093f3d993f9bb814d688fdb19c7d9d3a3ec5d782",
         "sha256": "a1501012d5fb916a2c95bf457c2f515a292f477a016fa8fb8247c2e50a3e3d70"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bf4e3a1a2a821c1244ae307de3803e9bff57c325a17d5141c7daf6b42734584e"
     }
   }
