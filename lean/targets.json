@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-054141-C994-HannaA365771CongruenceTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Set $a(0)=1$. For each integer $n\\geq 1$, define\n\n$$\na(n)=\\frac{\\binom{2n+1}{n}}{2n+1}\\,\\binom{3n-1}{n}.\n$$\n\nThe quotient is the $n$th Catalan number. Prove that for every positive integer $m$ that is a sum of distinct powers of $5$ with nonnegative exponents,\n\n$$\na(5m+1)\\equiv 2\\pmod{5}.\n$$",
+          "title": "Hanna’s second congruence modulo five for OEIS A365771",
+          "value": "The conjecture identifies a class of indices with a constant residue by appending a final digit one to a base-five expansion made up of zeros and ones."
+        },
+        "zh": {
+          "statement": "设 $a(0)=1$。对每个整数 $n\\geq 1$，定义\n\n$$\na(n)=\\frac{\\binom{2n+1}{n}}{2n+1}\\,\\binom{3n-1}{n}.\n$$\n\n式中的分式是第 $n$ 个卡特兰数。若正整数 $m$ 能写成 $5$ 的若干个不同非负整数次幂之和，证明\n\n$$\na(5m+1)\\equiv 2\\pmod{5}.\n$$",
+          "title": "OEIS A365771 中 Hanna 的第二条模 5 同余猜想",
+          "value": "这条猜想由只含零和一的五进制展开确定一类下标。在这种展开的末尾添上一，所得下标对应的序列项有相同的模五余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A365771 revision 23, NAME (%N) and COMMENTS (%C), Conjecture (2). First recorded in revision 2 on 10 October 2023.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed Conjecture (2). TrureTuring issue #18657 credits its written proof to the project's Claude Code orchestrator (Opus 5.5), with the issue posted by @ElonSG. The TrureTuring formal proof is D5.S1.Recurrence.Residue.HannaA365771Two.result at 6a75e45ffa17e072af804ba14016546336421869.",
+        "revision": "093f3d993f9bb814d688fdb19c7d9d3a3ec5d782",
+        "sha256": "a1501012d5fb916a2c95bf457c2f515a292f477a016fa8fb8247c2e50a3e3d70"
+      },
+      "state": "preparing",
+      "target_digest": "bf4e3a1a2a821c1244ae307de3803e9bff57c325a17d5141c7daf6b42734584e"
+    }
+  }
 }
